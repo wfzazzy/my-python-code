@@ -1,5 +1,5 @@
 import random
-answer = random.randint(0, 100)
+answer = random.randint(1, 100)
 guess_times = 7
 T = guess_times
 while T > 0:
