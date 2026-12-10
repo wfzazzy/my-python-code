@@ -20,3 +20,10 @@
 关键语法：pairs = {')': '(', ...}；c in "([{"
 踩坑：盯着屏幕半小时没思路，改成纸上演"欠账/还账"立刻就有了
 收获：栈顶 = 最近打开还没关的那一个，所以栈天生管顺序
+
+## 206 反转链表（简单）｜2026-12-10｜参考题解
+思路：prev=None, cur=head；循环四步：nxt=cur.next → cur.next=prev → prev=cur → cur=nxt；返回 prev
+踩坑：1) 把 self.head 当参数用，Solution 没有状态，参数 head 才是链表头
+      2) if self.head = None → 语法错，判断要用 == 或 is
+      3) return cur（循环结束时是 None），新的头是 prev
+收获：三指针同时维护状态；四步顺序不能换——先存路，再掉头
