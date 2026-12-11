@@ -13,17 +13,17 @@ while guess_times > 0:
         print("范围是1-100，重新输入")
         continue
 
-    if guess == answer:
+    if  guess == answer:
         print("恭喜，猜对了")
         break
     elif guess > answer:
-            guess_times -=1
-            print(f"大了,你还有{guess_times}次机会")
+        guess_times -=1
+        print(f"大了,你还有{guess_times}次机会")
             
     else:
         guess_times -=1
         print(f"小了,你还有{guess_times}次机会")
-        
+
 if guess_times == 0:
     print(f"游戏结束正确答案是{answer}")          
              
