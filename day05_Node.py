@@ -3,18 +3,6 @@ class Node:
         self.value = value
         self.next = None  # 下一个节点；None表示后面没有
 
-a = Node(1)
-b = Node(2)
-c = Node(3)
-
-a.next = b
-b.next = c
-
-print(a.next.value)
-print(a.next.next.value)
-print(c.next)
-
-
 
 
 
@@ -60,11 +48,71 @@ class LinkedList:
             cur = cur.next   #Ck+1 = f(Ck)
         return count
 
-ll = LinkedList()
-ll.append(1); ll.append(2); ll.append(3)
-ll.print_all()          # 1 -> 2 -> 3 -> None
-print(ll.size())        # 3
-ll.push_front(0)
-ll.print_all()          # 0 -> 1 -> 2 -> 3 -> None
-print(ll.size())        # 4
+
+
+
+
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+        
+    def append(self,value):
+        new_node = Node(value)
+        if self.head is None:
+            self.head = new_node
+            return
+
+        cur = self.head
+        while cur.next:
+            cur = cur.next
+        cur.next = new_node
+
+    def __str__(self):
+        if self.head is None:
+            return "空链表"
+
+        parts = []
+        cur = self.head
+        while cur:
+            parts.append(str(cur.value))
+            cur = cur.next
+        return "->".join(parts) + "-> None"
+
+    def __len__(self):
+        count = 0 
+        cur = self.head
+        while cur:
+            count +=1
+            cur = cur.next
+        return count
+
+    def __eq__(self,other):
+        if not isinstance(other,LinkedList):
+            return NotImplemented
+        a,b = self.head,other.head
+        while a and b:
+            if a.value != b.value:
+                return False
+            a, b = a.next, b.next
+        return a is None and b is None
+
+
+
+l1 = LinkedList()
+for x in [1, 2, 3]:
+    l1.append(x)
+print(l1)              # 1 -> 2 -> 3 -> None
+print(len(l1))         # 3
+
+l2 = LinkedList()
+for x in [1, 2, 3]:
+    l2.append(x)
+print(l1 == l2)        # True
+
+l2.append(4)
+print(l1 == l2)        # False
+
+
+
 
