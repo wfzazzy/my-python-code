@@ -1,8 +1,9 @@
-class Node:
-    def __init__(self,value):
-        self.value = value
-        self.next = None  # 下一个节点；None表示后面没有
+from dataclasses import dataclass
 
+@dataclass
+class Node:
+    value: int
+    next: "Node | None" = None
 
 
 
