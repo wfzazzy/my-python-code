@@ -4,6 +4,7 @@
     2）忘了 seen.add().集合一直空着
     3）return写在循环里，第一轮就返回了
 收获：用“人肉执行表格”找逻辑
+
 ## 242 有效的字母异位词（简单）｜2026-12-08｜已 AC
 思路：两个字典分别数字母次数，count1 == count2
 关键语法：count[c] = count.get(c, 0) + 1
@@ -27,6 +28,7 @@
       2) if self.head = None → 语法错，判断要用 == 或 is
       3) return cur（循环结束时是 None），新的头是 prev
 收获：三指针同时维护状态；四步顺序不能换——先存路，再掉头
+
 ## 88 合并两个有序数组（简单）｜2026-12-12｜参考题解
 思路：三指针从后往前；循环条件只写 while p2 >= 0，p1 >= 0 放进 if 里短路
 踩坑：nums1 只有前 m 个有效，p 要初始化成 m+n-1（少写 -1 直接 IndexError）
@@ -39,3 +41,12 @@
 283：slow 是写指针，非零才写，最后补零
 121：min_price 记最低点，先算利润再更新（或 elif 跳过，因为创新低时利润必负）
 踩坑：283 方法名 moveZeroes 少个 e → AttributeError；26 的 if/elif 是冗余的否定
+
+## 141 环形链表（简单）｜2026-12-15｜已 AC
+思路：① 集合记录走过的节点，重复即环（O(n) 空间）
+      ② 快慢指针，相遇即环（O(1) 空间，面试标准）
+踩坑：必须比较节点对象（cur in seen / slow is fast），不能比值
+      ListNode 没有 __eq__ 才能进 set；定义了 __eq__ 不定义 __hash__ 会 unhashable
+收获：追及问题——相对速度 1，必追上；while fast and fast.next 的短路保护
+两版：集合法 O(n) 空间；快慢指针 O(1) 空间（面试标准）
+细节：比较节点用 is；while fast and fast.next 顺序不能反
