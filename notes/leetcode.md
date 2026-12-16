@@ -50,3 +50,8 @@
 收获：追及问题——相对速度 1，必追上；while fast and fast.next 的短路保护
 两版：集合法 O(n) 空间；快慢指针 O(1) 空间（面试标准）
 细节：比较节点用 is；while fast and fast.next 顺序不能反
+
+## 21 / 83 / 234 链表三连｜2026-12-16｜已 AC
+21：dummy 哨兵 + tail；剩下一截 tail.next = list1 or list2
+83：重复时 cur 不前进；while cur and cur.next
+234：数组法 O(n) 空间；进阶 = 快慢指针找中点 + 反转后半 + 比较（O(1) 空间）
