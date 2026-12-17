@@ -55,3 +55,9 @@
 21：dummy 哨兵 + tail；剩下一截 tail.next = list1 or list2
 83：重复时 cur 不前进；while cur and cur.next
 234：数组法 O(n) 空间；进阶 = 快慢指针找中点 + 反转后半 + 比较（O(1) 空间）
+
+## 234 进阶 / 155 / 225 / 232｜2026-12-17｜参考题解
+234 进阶：快慢找中点 + 反转后半 + while p2 比较，O(1) 空间
+155：min_stack 存历史最小值；无法只存单变量（pop 要恢复上一个 min）
+225：双队列 + 交换引用；push O(n)/pop O(1)，本题没要求 push O(1)
+232：peek 里搬运、pop 复用 peek；核心双栈逻辑是自己写的
