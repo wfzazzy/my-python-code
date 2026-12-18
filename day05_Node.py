@@ -78,7 +78,7 @@ class LinkedList:
         while cur:
             parts.append(str(cur.value))
             cur = cur.next
-        return "->".join(parts) + "-> None"
+        return " -> ".join(parts) + " -> None"
 
     def __len__(self):
         count = 0 
